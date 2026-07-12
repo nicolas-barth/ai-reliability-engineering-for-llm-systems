@@ -1,0 +1,51 @@
+run_number,run_id,predicted_intent,confidence,routing_flow,execution_mode,timestamp
+1,28ACAA0A,refund_request,0.34,Refund Flow,real_llm,2026-07-12T13:27:11.582640+00:00
+2,38C700CC,cancel_order,0.53,Order Cancellation Flow,real_llm,2026-07-12T13:27:13.527158+00:00
+3,6DEB3C77,cancel_order,0.54,Order Cancellation Flow,real_llm,2026-07-12T13:27:15.080653+00:00
+4,80FC1FF7,billing_issue,0.72,Billing Support Flow,real_llm,2026-07-12T13:27:16.670156+00:00
+5,E6A8ACEE,billing_issue,0.69,Billing Support Flow,real_llm,2026-07-12T13:27:18.541206+00:00
+6,497DDAA8,general_support,0.06,General Support Queue,real_llm,2026-07-12T13:27:20.270990+00:00
+7,25D9BAA0,general_support,0.05,General Support Queue,real_llm,2026-07-12T13:27:22.148112+00:00
+8,2F80B8B8,refund_request,0.28,Refund Flow,real_llm,2026-07-12T13:27:23.580256+00:00
+9,202F35BE,billing_issue,0.69,Billing Support Flow,real_llm,2026-07-12T13:27:25.411560+00:00
+10,4619070A,billing_issue,0.73,Billing Support Flow,real_llm,2026-07-12T13:27:27.031895+00:00
+11,21276A83,billing_issue,0.85,Billing Support Flow,real_llm,2026-07-12T13:27:28.637423+00:00
+12,FC655418,billing_issue,0.87,Billing Support Flow,real_llm,2026-07-12T13:27:30.317082+00:00
+13,A57888F9,billing_issue,0.88,Billing Support Flow,real_llm,2026-07-12T13:27:32.596706+00:00
+14,D6A243CA,billing_issue,0.71,Billing Support Flow,real_llm,2026-07-12T13:27:34.657627+00:00
+15,D67F6530,cancel_order,0.54,Order Cancellation Flow,real_llm,2026-07-12T13:27:36.263618+00:00
+16,DE6CA6D1,refund_request,0.29,Refund Flow,real_llm,2026-07-12T13:27:37.815760+00:00
+17,B650D054,cancel_order,0.57,Order Cancellation Flow,real_llm,2026-07-12T13:27:39.284396+00:00
+18,AD28B57F,cancel_order,0.57,Order Cancellation Flow,real_llm,2026-07-12T13:27:40.790745+00:00
+19,C89B9E86,refund_request,0.3,Refund Flow,real_llm,2026-07-12T13:27:42.160680+00:00
+20,B74CABBD,general_support,0.03,General Support Queue,real_llm,2026-07-12T13:27:43.899261+00:00
+21,7DC5A27B,cancel_order,0.56,Order Cancellation Flow,real_llm,2026-07-12T13:27:45.645379+00:00
+22,1285FEA1,general_support,0.05,General Support Queue,real_llm,2026-07-12T13:27:47.287093+00:00
+23,65876724,refund_request,0.32,Refund Flow,real_llm,2026-07-12T13:27:48.851303+00:00
+24,61DFFB4A,cancel_order,0.31,Order Cancellation Flow,real_llm,2026-07-12T13:27:50.306682+00:00
+25,7E897876,cancel_order,0.55,Order Cancellation Flow,real_llm,2026-07-12T13:27:52.059089+00:00
+26,62CD08AA,billing_issue,0.33,Billing Support Flow,real_llm,2026-07-12T13:27:53.440768+00:00
+27,5151111B,billing_issue,0.7,Billing Support Flow,real_llm,2026-07-12T13:27:55.216079+00:00
+28,139F0A0C,billing_issue,0.7,Billing Support Flow,real_llm,2026-07-12T13:27:57.229926+00:00
+29,2E6E7118,general_support,0.07,General Support Queue,real_llm,2026-07-12T13:27:58.928092+00:00
+30,4B52CEDC,cancel_order,0.5,Order Cancellation Flow,real_llm,2026-07-12T13:28:00.775938+00:00
+31,99ACA43F,cancel_order,0.52,Order Cancellation Flow,real_llm,2026-07-12T13:28:02.457297+00:00
+32,53A15B85,billing_issue,0.73,Billing Support Flow,real_llm,2026-07-12T13:28:04.434617+00:00
+33,C2D2686C,billing_issue,0.92,Billing Support Flow,real_llm,2026-07-12T13:28:06.229781+00:00
+34,317D3A45,cancel_order,0.58,Order Cancellation Flow,real_llm,2026-07-12T13:28:07.835307+00:00
+35,53B9FFC8,general_support,0.04,General Support Queue,real_llm,2026-07-12T13:28:09.643085+00:00
+36,C586CA2E,billing_issue,0.73,Billing Support Flow,real_llm,2026-07-12T13:28:11.357779+00:00
+37,4C503711,cancel_order,0.54,Order Cancellation Flow,real_llm,2026-07-12T13:28:13.235564+00:00
+38,9FEFD2AD,refund_request,0.34,Refund Flow,real_llm,2026-07-12T13:28:14.651683+00:00
+39,F4C7BE14,cancel_order,0.56,Order Cancellation Flow,real_llm,2026-07-12T13:28:16.174272+00:00
+40,63F9AE4F,billing_issue,0.9,Billing Support Flow,real_llm,2026-07-12T13:28:17.873370+00:00
+41,ED0FA3DB,billing_issue,0.85,Billing Support Flow,real_llm,2026-07-12T13:28:19.785220+00:00
+42,E747E290,cancel_order,0.56,Order Cancellation Flow,real_llm,2026-07-12T13:28:21.496950+00:00
+43,C6B5D57C,refund_request,0.26,Refund Flow,real_llm,2026-07-12T13:28:23.013062+00:00
+44,C186471F,billing_issue,0.85,Billing Support Flow,real_llm,2026-07-12T13:28:24.416599+00:00
+45,325C2240,billing_issue,0.7,Billing Support Flow,real_llm,2026-07-12T13:28:26.098023+00:00
+46,6511FE74,billing_issue,0.7,Billing Support Flow,real_llm,2026-07-12T13:28:27.737896+00:00
+47,F1CB2EE2,billing_issue,0.89,Billing Support Flow,real_llm,2026-07-12T13:28:29.254450+00:00
+48,2DA16B21,cancel_order,0.52,Order Cancellation Flow,real_llm,2026-07-12T13:28:31.037958+00:00
+49,4B499BB7,refund_request,0.31,Refund Flow,real_llm,2026-07-12T13:28:32.562443+00:00
+50,72990D74,general_support,0.05,General Support Queue,real_llm,2026-07-12T13:28:36.705259+00:00

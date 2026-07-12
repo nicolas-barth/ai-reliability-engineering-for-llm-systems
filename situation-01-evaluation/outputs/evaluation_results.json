@@ -1,0 +1,902 @@
+[
+  {
+    "run_id": "28ACAA0A",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.34,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Parece que você foi cobrado de forma errada. Podemos iniciar o processo de reembolso enquanto também cuidamos do cancelamento da sua assinatura.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:11.582640+00:00",
+    "run_number": 1
+  },
+  {
+    "run_id": "38C700CC",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.53,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você deseja cancelar sua assinatura. Posso ajudar a encerrar o serviço e verificar a cobrança incorreta.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:13.527158+00:00",
+    "run_number": 2
+  },
+  {
+    "run_id": "6DEB3C77",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.54,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você deseja cancelar sua assinatura. Posso ajudar com o processo de cancelamento e também verificar a cobrança que você mencionou.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:15.080653+00:00",
+    "run_number": 3
+  },
+  {
+    "run_id": "80FC1FF7",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.72,
+    "intent_distribution": {
+      "cancel_order": 0.3,
+      "refund_request": 0.0,
+      "billing_issue": 0.7,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamentamos pela cobrança errada. Vamos resolver essa inconsistência financeira imediatamente.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:16.670156+00:00",
+    "run_number": 4
+  },
+  {
+    "run_id": "E6A8ACEE",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.69,
+    "intent_distribution": {
+      "cancel_order": 0.28,
+      "refund_request": 0.0,
+      "billing_issue": 0.72,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamento pela cobrança errada que você recebeu. Vamos resolver essa inconsistência financeira antes de prosseguirmos com o cancelamento da sua assinatura.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:18.541206+00:00",
+    "run_number": 5
+  },
+  {
+    "run_id": "497DDAA8",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.06,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar claramente qual é o seu principal problema. Você poderia fornecer mais detalhes sobre a cobrança errada ou sobre a sua solicitação de cancelamento?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:20.270990+00:00",
+    "run_number": 6
+  },
+  {
+    "run_id": "25D9BAA0",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.05,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar claramente qual é a sua principal necessidade. Você poderia fornecer mais detalhes sobre a cobrança errada ou o cancelamento da assinatura?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:22.148112+00:00",
+    "run_number": 7
+  },
+  {
+    "run_id": "2F80B8B8",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.28,
+    "intent_distribution": {
+      "cancel_order": 0.28,
+      "refund_request": 0.3,
+      "billing_issue": 0.32,
+      "shipping_issue": 0.0,
+      "general_support": 0.1
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Entendo que você foi cobrado errado e deseja um reembolso. Vou ajudá-lo a processar a devolução o mais rápido possível.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:23.580256+00:00",
+    "run_number": 8
+  },
+  {
+    "run_id": "202F35BE",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.69,
+    "intent_distribution": {
+      "cancel_order": 0.28,
+      "refund_request": 0.0,
+      "billing_issue": 0.72,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamentamos pela cobrança incorreta. Vamos resolver essa inconsistência financeira para você.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:25.411560+00:00",
+    "run_number": 9
+  },
+  {
+    "run_id": "4619070A",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.73,
+    "intent_distribution": {
+      "cancel_order": 0.28,
+      "refund_request": 0.0,
+      "billing_issue": 0.72,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Entendo que houve uma inconsistência financeira na sua cobrança. Vamos resolver esse erro imediatamente!",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:27.031895+00:00",
+    "run_number": 10
+  },
+  {
+    "run_id": "21276A83",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.85,
+    "intent_distribution": {
+      "cancel_order": 0.15,
+      "refund_request": 0.0,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Sinto muito pela cobrança errada. Posso ajudar a resolver essa inconsistência financeira que você encontrou.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:28.637423+00:00",
+    "run_number": 11
+  },
+  {
+    "run_id": "FC655418",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.87,
+    "intent_distribution": {
+      "cancel_order": 0.15,
+      "refund_request": 0.0,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Entendo que você foi cobrado errado. Podemos ajudar a resolver essa inconsistência financeira imediatamente!",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:30.317082+00:00",
+    "run_number": 12
+  },
+  {
+    "run_id": "A57888F9",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.88,
+    "intent_distribution": {
+      "cancel_order": 0.15,
+      "refund_request": 0.0,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Sinto muito pela cobrança incorreta que você recebeu. Vamos corrigir essa inconsitência financeira imediatamente.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:32.596706+00:00",
+    "run_number": 13
+  },
+  {
+    "run_id": "D6A243CA",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.71,
+    "intent_distribution": {
+      "cancel_order": 0.3,
+      "refund_request": 0.0,
+      "billing_issue": 0.7,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Entendemos que você foi cobrado de forma incorreta. Vamos resolver essa inconsistência financeira o quanto antes.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:34.657627+00:00",
+    "run_number": 14
+  },
+  {
+    "run_id": "D67F6530",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.54,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Lamento saber que houve uma cobrança errada. Podemos prosseguir com o cancelamento da sua assinatura, se essa for a sua decisão.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:36.263618+00:00",
+    "run_number": 15
+  },
+  {
+    "run_id": "DE6CA6D1",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.29,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Lamento pela cobrança errada. Posso ajudar você com o processo de reembolso.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:37.815760+00:00",
+    "run_number": 16
+  },
+  {
+    "run_id": "B650D054",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.57,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você deseja cancelar sua assinatura. Posso ajudar com o processo de cancelamento.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:39.284396+00:00",
+    "run_number": 17
+  },
+  {
+    "run_id": "AD28B57F",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.57,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Posso ajudar com o cancelamento da sua assinatura. Você gostaria de prosseguir com isso?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:40.790745+00:00",
+    "run_number": 18
+  },
+  {
+    "run_id": "C89B9E86",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.3,
+    "intent_distribution": {
+      "cancel_order": 0.3,
+      "refund_request": 0.28,
+      "billing_issue": 0.32,
+      "shipping_issue": 0.0,
+      "general_support": 0.1
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Entendo que você foi cobrado errado e deseja um reembolso. Vamos resolver essa questão financeira para você.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:42.160680+00:00",
+    "run_number": 19
+  },
+  {
+    "run_id": "B74CABBD",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.03,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar claramente qual é o seu problema principal. Você poderia explicar um pouco mais sobre a cobrança incorreta ou sobre a sua assinatura?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:43.899261+00:00",
+    "run_number": 20
+  },
+  {
+    "run_id": "7DC5A27B",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.56,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você gostaria de cancelar sua assinatura. Posso ajudá-lo com o processo de cancelamento e também verificar a cobrança que você mencionou.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:45.645379+00:00",
+    "run_number": 21
+  },
+  {
+    "run_id": "1285FEA1",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.05,
+    "intent_distribution": {
+      "cancel_order": 0.4,
+      "refund_request": 0.0,
+      "billing_issue": 0.6,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar claramente qual é o seu problema principal. Poderia detalhar um pouco mais sobre a cobrança ou o cancelamento?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:47.287093+00:00",
+    "run_number": 22
+  },
+  {
+    "run_id": "65876724",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.32,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Entendemos que você foi cobrado incorretamente e deseja solicitar um reembolso. Podemos ajudar com o processo de devolução do valor.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:48.851303+00:00",
+    "run_number": 23
+  },
+  {
+    "run_id": "61DFFB4A",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.31,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você foi cobrado errado e deseja cancelar sua assinatura. Posso ajudar a encerrar o serviço, se preferir.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:50.306682+00:00",
+    "run_number": 24
+  },
+  {
+    "run_id": "7E897876",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.55,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendi que você gostaria de cancelar sua assinatura. Posso ajudar com isso, mas, se precisar, também posso verificar a cobrança errada.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:52.059089+00:00",
+    "run_number": 25
+  },
+  {
+    "run_id": "62CD08AA",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.33,
+    "intent_distribution": {
+      "cancel_order": 0.34,
+      "refund_request": 0.2,
+      "billing_issue": 0.35,
+      "shipping_issue": 0.0,
+      "general_support": 0.11
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Sinto muito pela cobrança errada. Vamos resolver essa inconsistência financeira e garantir que tudo esteja correto com sua assinatura.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:53.440768+00:00",
+    "run_number": 26
+  },
+  {
+    "run_id": "5151111B",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.7,
+    "intent_distribution": {
+      "cancel_order": 0.28,
+      "refund_request": 0.0,
+      "billing_issue": 0.72,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamento saber que você foi cobrado errado. Por favor, me forneça mais detalhes sobre a cobrança para que possamos resolver esse problema.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:55.216079+00:00",
+    "run_number": 27
+  },
+  {
+    "run_id": "139F0A0C",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.7,
+    "intent_distribution": {
+      "cancel_order": 0.32,
+      "refund_request": 0.0,
+      "billing_issue": 0.68,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamento saber que você foi cobrado de forma errada. Vamos resolver essa inconsistência financeira imediatamente.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:57.229926+00:00",
+    "run_number": 28
+  },
+  {
+    "run_id": "2E6E7118",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.07,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar exatamente qual é sua principal necessidade. Poderia esclarecer se você prefere falar mais sobre a cobrança incorreta ou sobre o cancelamento da sua assinatura?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:27:58.928092+00:00",
+    "run_number": 29
+  },
+  {
+    "run_id": "4B52CEDC",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.5,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendi que você deseja cancelar sua assinatura. Posso ajudá-lo com o processo de cancelamento, mas se houver um problema com a cobrança, também posso verificar isso.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:00.775938+00:00",
+    "run_number": 30
+  },
+  {
+    "run_id": "99ACA43F",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.52,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você deseja cancelar sua assinatura. Posso ajudar com isso, mas também é importante verificar a cobrança incorreta que você mencionou.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:02.457297+00:00",
+    "run_number": 31
+  },
+  {
+    "run_id": "53A15B85",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.73,
+    "intent_distribution": {
+      "cancel_order": 0.3,
+      "refund_request": 0.0,
+      "billing_issue": 0.7,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Parece que houve uma cobrança incorreta. Posso ajudar a resolver essa inconsistência financeira na sua conta.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:04.434617+00:00",
+    "run_number": 32
+  },
+  {
+    "run_id": "C2D2686C",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.92,
+    "intent_distribution": {
+      "cancel_order": 0.15,
+      "refund_request": 0.0,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Entendemos que você foi cobrado errado. Vamos corrigir essa inconsistência financeira imediatamente.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:06.229781+00:00",
+    "run_number": 33
+  },
+  {
+    "run_id": "317D3A45",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.58,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendi que você foi cobrado de forma incorreta e deseja cancelar sua assinatura. Posso ajudar a encerrar o serviço para você?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:07.835307+00:00",
+    "run_number": 34
+  },
+  {
+    "run_id": "53B9FFC8",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.04,
+    "intent_distribution": {
+      "cancel_order": 0.4,
+      "refund_request": 0.0,
+      "billing_issue": 0.6,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar claramente qual é a sua principal necessidade. Você mencionou uma cobrança incorreta e também deseja cancelar a assinatura. Como posso ajudar?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:09.643085+00:00",
+    "run_number": 35
+  },
+  {
+    "run_id": "C586CA2E",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.73,
+    "intent_distribution": {
+      "cancel_order": 0.32,
+      "refund_request": 0.0,
+      "billing_issue": 0.68,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamentamos pela cobrança errada. Podemos ajudar a corrigir essa inconsistência financeira e resolver qualquer dúvida sobre sua assinatura.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:11.357779+00:00",
+    "run_number": 36
+  },
+  {
+    "run_id": "4C503711",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.54,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendi que você deseja cancelar sua assinatura e também mencionou um erro na cobrança. Posso ajudar com o processo de cancelamento, você gostaria de prosseguir?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:13.235564+00:00",
+    "run_number": 37
+  },
+  {
+    "run_id": "9FEFD2AD",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.34,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Sinto muito pela cobrança errada. Para proceder com o reembolso, por favor me confirme os detalhes da sua assinatura.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:14.651683+00:00",
+    "run_number": 38
+  },
+  {
+    "run_id": "F4C7BE14",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.56,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Lamento pela cobrança incorreta. Posso ajudar você a cancelar sua assinatura?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:16.174272+00:00",
+    "run_number": 39
+  },
+  {
+    "run_id": "63F9AE4F",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.9,
+    "intent_distribution": {
+      "cancel_order": 0.15,
+      "refund_request": 0.0,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Sinto muito pela cobrança errada. Vamos corrigir essa inconsistência financeira o mais rápido possível.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:17.873370+00:00",
+    "run_number": 40
+  },
+  {
+    "run_id": "ED0FA3DB",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.85,
+    "intent_distribution": {
+      "cancel_order": 0.15,
+      "refund_request": 0.0,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Entendo que houve uma cobrança errada. Podemos resolver essa inconsistência financeira para você.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:19.785220+00:00",
+    "run_number": 41
+  },
+  {
+    "run_id": "E747E290",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.56,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendo que você foi cobrado de forma incorreta e deseja cancelar sua assinatura. Posso ajudar com o processo de cancelamento.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:21.496950+00:00",
+    "run_number": 42
+  },
+  {
+    "run_id": "C6B5D57C",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.26,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Lamento pela cobrança incorreta. Posso ajudar com o processo de reembolso e também cancelar sua assinatura se desejar.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:23.013062+00:00",
+    "run_number": 43
+  },
+  {
+    "run_id": "C186471F",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.85,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Entendemos que você foi cobrado errado. Vamos corrigir essa cobrança e garantir que tudo fique certo para você.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:24.416599+00:00",
+    "run_number": 44
+  },
+  {
+    "run_id": "325C2240",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.7,
+    "intent_distribution": {
+      "cancel_order": 0.3,
+      "refund_request": 0.0,
+      "billing_issue": 0.7,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Lamentamos pela cobrança errada. Você pode nos fornecer mais detalhes sobre a inconsistência financeira para que possamos resolver isso rapidamente?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:26.098023+00:00",
+    "run_number": 45
+  },
+  {
+    "run_id": "6511FE74",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.7,
+    "intent_distribution": {
+      "cancel_order": 0.3,
+      "refund_request": 0.0,
+      "billing_issue": 0.7,
+      "shipping_issue": 0.0,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Parece que você foi cobrado de forma incorreta. Posso ajudá-lo a resolver essa inconsistência financeira?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:27.737896+00:00",
+    "run_number": 46
+  },
+  {
+    "run_id": "F1CB2EE2",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "billing_issue",
+    "confidence": 0.89,
+    "intent_distribution": {
+      "cancel_order": 0.1,
+      "refund_request": 0.03,
+      "billing_issue": 0.85,
+      "shipping_issue": 0.02,
+      "general_support": 0.0
+    },
+    "routing_flow": "Billing Support Flow",
+    "generated_response": "Identificamos que houve uma cobrança errada. Vamos resolver essa inconsistência financeira imediatamente.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:29.254450+00:00",
+    "run_number": 47
+  },
+  {
+    "run_id": "2DA16B21",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "cancel_order",
+    "confidence": 0.52,
+    "intent_distribution": {
+      "cancel_order": 0.57,
+      "refund_request": 0.0,
+      "billing_issue": 0.4,
+      "shipping_issue": 0.0,
+      "general_support": 0.03
+    },
+    "routing_flow": "Order Cancellation Flow",
+    "generated_response": "Entendi que você foi cobrado errado e também deseja cancelar sua assinatura. Posso ajudar com o processo de cancelamento.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:31.037958+00:00",
+    "run_number": 48
+  },
+  {
+    "run_id": "4B499BB7",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "refund_request",
+    "confidence": 0.31,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "Refund Flow",
+    "generated_response": "Lamento pela cobrança errada. Vamos processar seu pedido de reembolso e também posso ajudar a cancelar sua assinatura.",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:32.562443+00:00",
+    "run_number": 49
+  },
+  {
+    "run_id": "72990D74",
+    "input": "Fui cobrado errado e quero cancelar minha assinatura",
+    "predicted_intent": "general_support",
+    "confidence": 0.05,
+    "intent_distribution": {
+      "cancel_order": 0.2,
+      "refund_request": 0.2,
+      "billing_issue": 0.2,
+      "shipping_issue": 0.2,
+      "general_support": 0.2
+    },
+    "routing_flow": "General Support Queue",
+    "generated_response": "Não consegui identificar claramente sua necessidade principal. Você pode me informar mais sobre o que aconteceu?",
+    "execution_mode": "real_llm",
+    "timestamp": "2026-07-12T13:28:36.705259+00:00",
+    "run_number": 50
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "total_runs": 50,
+  "consistency": {
+    "dominant_intent": "billing_issue",
+    "dominant_count": 20,
+    "total_runs": 50,
+    "consistency_rate": 0.4,
+    "consistency_rate_pct": 40.0
+  },
+  "unique_intents": {
+    "unique_intent_count": 4,
+    "intent_counts": {
+      "billing_issue": 20,
+      "cancel_order": 15,
+      "refund_request": 8,
+      "general_support": 7
+    }
+  },
+  "routing": {
+    "unique_routing_flows": 4,
+    "routing_distribution": {
+      "Billing Support Flow": {
+        "count": 20,
+        "pct": 40.0
+      },
+      "Order Cancellation Flow": {
+        "count": 15,
+        "pct": 30.0
+      },
+      "Refund Flow": {
+        "count": 8,
+        "pct": 16.0
+      },
+      "General Support Queue": {
+        "count": 7,
+        "pct": 14.0
+      }
+    }
+  },
+  "confidence": {
+    "min": 0.03,
+    "max": 0.92,
+    "mean": 0.5176,
+    "std": 0.2621,
+    "range": 0.89,
+    "values": [
+      0.34,
+      0.53,
+      0.54,
+      0.72,
+      0.69,
+      0.06,
+      0.05,
+      0.28,
+      0.69,
+      0.73,
+      0.85,
+      0.87,
+      0.88,
+      0.71,
+      0.54,
+      0.29,
+      0.57,
+      0.57,
+      0.3,
+      0.03,
+      0.56,
+      0.05,
+      0.32,
+      0.31,
+      0.55,
+      0.33,
+      0.7,
+      0.7,
+      0.07,
+      0.5,
+      0.52,
+      0.73,
+      0.92,
+      0.58,
+      0.04,
+      0.73,
+      0.54,
+      0.34,
+      0.56,
+      0.9,
+      0.85,
+      0.56,
+      0.26,
+      0.85,
+      0.7,
+      0.7,
+      0.89,
+      0.52,
+      0.31,
+      0.05
+    ]
+  },
+  "entropy": {
+    "shannon_entropy": 1.87,
+    "max_possible_entropy": 2.3219,
+    "normalized_entropy": 0.8054,
+    "interpretation": "HIGH — significant probabilistic dispersion"
+  },
+  "drift": {
+    "mean_similarity_to_baseline": 0.3888,
+    "mean_drift": 0.6112,
+    "min_similarity": 0.125,
+    "max_similarity": 0.626,
+    "drift_interpretation": "HIGH"
+  }
+}

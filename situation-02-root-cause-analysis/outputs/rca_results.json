@@ -1,0 +1,293 @@
+{
+  "timestamp": "2026-07-12T13:25:48Z",
+  "overlap": {
+    "overlap_matrix": {
+      "billing_issue_vs_cancel_order": {
+        "intent_a": "billing_issue",
+        "intent_b": "cancel_order",
+        "avg_min_probability": 0.2082,
+        "top2_cooccurrence_pct": 44.0,
+        "pearson_r": -0.2879,
+        "overlap_score": 32.41
+      },
+      "billing_issue_vs_refund_request": {
+        "intent_a": "billing_issue",
+        "intent_b": "refund_request",
+        "avg_min_probability": 0.123,
+        "top2_cooccurrence_pct": 4.0,
+        "pearson_r": -0.8632,
+        "overlap_score": 8.15
+      },
+      "billing_issue_vs_shipping_issue": {
+        "intent_a": "billing_issue",
+        "intent_b": "shipping_issue",
+        "avg_min_probability": 0.096,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": -0.7738,
+        "overlap_score": 4.8
+      },
+      "billing_issue_vs_general_support": {
+        "intent_a": "billing_issue",
+        "intent_b": "general_support",
+        "avg_min_probability": 0.1162,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": -0.9147,
+        "overlap_score": 5.81
+      },
+      "cancel_order_vs_refund_request": {
+        "intent_a": "cancel_order",
+        "intent_b": "refund_request",
+        "avg_min_probability": 0.1226,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": -0.0083,
+        "overlap_score": 6.13
+      },
+      "cancel_order_vs_shipping_issue": {
+        "intent_a": "cancel_order",
+        "intent_b": "shipping_issue",
+        "avg_min_probability": 0.096,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": -0.3116,
+        "overlap_score": 4.8
+      },
+      "cancel_order_vs_general_support": {
+        "intent_a": "cancel_order",
+        "intent_b": "general_support",
+        "avg_min_probability": 0.1172,
+        "top2_cooccurrence_pct": 4.0,
+        "pearson_r": 0.0099,
+        "overlap_score": 7.86
+      },
+      "refund_request_vs_shipping_issue": {
+        "intent_a": "refund_request",
+        "intent_b": "shipping_issue",
+        "avg_min_probability": 0.096,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": 0.7181,
+        "overlap_score": 4.8
+      },
+      "refund_request_vs_general_support": {
+        "intent_a": "refund_request",
+        "intent_b": "general_support",
+        "avg_min_probability": 0.1076,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": 0.7643,
+        "overlap_score": 5.38
+      },
+      "shipping_issue_vs_general_support": {
+        "intent_a": "shipping_issue",
+        "intent_b": "general_support",
+        "avg_min_probability": 0.096,
+        "top2_cooccurrence_pct": 48.0,
+        "pearson_r": 0.8686,
+        "overlap_score": 28.8
+      }
+    },
+    "top_competing_pairs": [
+      {
+        "intent_a": "billing_issue",
+        "intent_b": "cancel_order",
+        "avg_min_probability": 0.2082,
+        "top2_cooccurrence_pct": 44.0,
+        "pearson_r": -0.2879,
+        "overlap_score": 32.41
+      },
+      {
+        "intent_a": "shipping_issue",
+        "intent_b": "general_support",
+        "avg_min_probability": 0.096,
+        "top2_cooccurrence_pct": 48.0,
+        "pearson_r": 0.8686,
+        "overlap_score": 28.8
+      },
+      {
+        "intent_a": "billing_issue",
+        "intent_b": "refund_request",
+        "avg_min_probability": 0.123,
+        "top2_cooccurrence_pct": 4.0,
+        "pearson_r": -0.8632,
+        "overlap_score": 8.15
+      },
+      {
+        "intent_a": "cancel_order",
+        "intent_b": "general_support",
+        "avg_min_probability": 0.1172,
+        "top2_cooccurrence_pct": 4.0,
+        "pearson_r": 0.0099,
+        "overlap_score": 7.86
+      },
+      {
+        "intent_a": "cancel_order",
+        "intent_b": "refund_request",
+        "avg_min_probability": 0.1226,
+        "top2_cooccurrence_pct": 0.0,
+        "pearson_r": -0.0083,
+        "overlap_score": 6.13
+      }
+    ],
+    "primary_overlap": "billing_issue ↔ cancel_order",
+    "primary_overlap_score": 32.41,
+    "intents": [
+      "billing_issue",
+      "cancel_order",
+      "refund_request",
+      "shipping_issue",
+      "general_support"
+    ]
+  },
+  "ambiguity": {
+    "message": "Fui cobrado errado e quero cancelar minha assinatura",
+    "keyword_hits": {
+      "cobrado": "billing_issue",
+      "errado": "billing_issue",
+      "cancelar": "cancel_order",
+      "assinatura": "cancel_order"
+    },
+    "intent_keywords": {
+      "billing_issue": [
+        "cobrado",
+        "errado"
+      ],
+      "cancel_order": [
+        "cancelar",
+        "assinatura"
+      ],
+      "refund_request": [
+        "[implied: cobrança + cancelamento]"
+      ]
+    },
+    "triggered_intents": [
+      "billing_issue",
+      "cancel_order",
+      "refund_request"
+    ],
+    "intent_count": 3,
+    "ambiguity_level": "HIGH",
+    "ambiguity_score": 75.0
+  },
+  "routing": {
+    "routing_distribution": {
+      "Order Cancellation Flow": {
+        "count": 18,
+        "pct": 36.0
+      },
+      "Billing Support Flow": {
+        "count": 18,
+        "pct": 36.0
+      },
+      "Refund Flow": {
+        "count": 10,
+        "pct": 20.0
+      },
+      "General Support Queue": {
+        "count": 4,
+        "pct": 8.0
+      }
+    },
+    "dominant_flow": "Order Cancellation Flow",
+    "unique_flows": 4,
+    "collision_rate_pct": 64.0,
+    "transition_count": 37,
+    "max_consecutive_switches": 10,
+    "routing_instability_score": 70.4,
+    "transition_matrix": {
+      "Billing Support Flow": {
+        "Billing Support Flow": 4,
+        "General Support Queue": 2,
+        "Order Cancellation Flow": 8,
+        "Refund Flow": 4
+      },
+      "General Support Queue": {
+        "Billing Support Flow": 2,
+        "General Support Queue": 0,
+        "Order Cancellation Flow": 1,
+        "Refund Flow": 1
+      },
+      "Order Cancellation Flow": {
+        "Billing Support Flow": 7,
+        "General Support Queue": 2,
+        "Order Cancellation Flow": 6,
+        "Refund Flow": 3
+      },
+      "Refund Flow": {
+        "Billing Support Flow": 5,
+        "General Support Queue": 0,
+        "Order Cancellation Flow": 2,
+        "Refund Flow": 2
+      }
+    }
+  },
+  "confidence": {
+    "overall_stats": {
+      "min": 0.03,
+      "max": 0.91,
+      "mean": 0.5414,
+      "std": 0.2467,
+      "range": 0.88
+    },
+    "confidence_clusters": [
+      {
+        "cluster_id": 1,
+        "count": 4,
+        "pct": 8.0,
+        "mean": 0.06,
+        "min": 0.03,
+        "max": 0.08,
+        "matched_profile": "Profile 1 — Critical Uncertainty"
+      },
+      {
+        "cluster_id": 2,
+        "count": 12,
+        "pct": 24.0,
+        "mean": 0.3,
+        "min": 0.25,
+        "max": 0.34,
+        "matched_profile": "Profile 2 — Weak Interpretation"
+      },
+      {
+        "cluster_id": 3,
+        "count": 34,
+        "pct": 68.0,
+        "mean": 0.6832,
+        "min": 0.5,
+        "max": 0.91,
+        "matched_profile": "Profile 4 — Fairly Confident"
+      }
+    ],
+    "cluster_count": 3,
+    "multimodal_detected": true,
+    "per_intent_stats": {
+      "billing_issue": {
+        "count": 18,
+        "mean": 0.8078,
+        "std": 0.081,
+        "min": 0.69,
+        "max": 0.91
+      },
+      "cancel_order": {
+        "count": 18,
+        "mean": 0.5161,
+        "std": 0.08,
+        "min": 0.3,
+        "max": 0.58
+      },
+      "general_support": {
+        "count": 4,
+        "mean": 0.06,
+        "std": 0.0187,
+        "min": 0.03,
+        "max": 0.08
+      },
+      "refund_request": {
+        "count": 10,
+        "mean": 0.3,
+        "std": 0.0307,
+        "min": 0.25,
+        "max": 0.34
+      }
+    },
+    "variance_root_cause": "Moderate confidence variance. Intent competition partially explains volatility.",
+    "variance_interpretation": "MODERATE"
+  },
+  "experiments": null
+}

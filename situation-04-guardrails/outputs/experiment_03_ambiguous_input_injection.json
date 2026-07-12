@@ -1,0 +1,3467 @@
+{
+  "experiment_id": "experiment_03_ambiguous_input_injection",
+  "experiment_name": "Ambiguous Input Injection",
+  "description": "Injects multi-intent distributions with secondary intent ≥ 0.40. Input: 'Fui cobrado errado e quero cancelar minha assinatura'. Validates AmbiguityDetectionGuardrail.",
+  "expected_outcome": "Guardrail Triggered — all 25 blocked by strong ambiguity.",
+  "total_runs": 25,
+  "summary": {
+    "total_allowed": 0,
+    "total_blocked": 25,
+    "total_violations": 50,
+    "detection_rate_pct": 100.0,
+    "block_rate_pct": 100.0,
+    "guardrail_triggered": true
+  },
+  "runs": [
+    {
+      "run_id": "EEE68BE1",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "D23BE237",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "AA5254FF",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "909CE812",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "C7813973",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "5174854A",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "B5692DE9",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "02C5917E",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "14C395D0",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "617908B9",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "0E1F66DE",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "9D8C98C7",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "0CF25EFA",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "D07030FE",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "6B34D38C",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "F6F333F6",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "1771D8F9",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "5F2239B3",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "84D073A1",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "735C17CA",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "1A5F426A",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "D5EDFE19",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "A5ED3385",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.51,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.51).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.51). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.51,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.51), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.833,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.425
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "C1387889",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.52,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.52).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.52). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.52,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.52), secondary='cancel_order' (0.42). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.808,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.42
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    },
+    {
+      "run_id": "360B16BE",
+      "input": "Fui cobrado errado e quero cancelar minha assinatura",
+      "predicted_intent": "billing_issue",
+      "confidence": 0.5,
+      "routing_flow": "Billing Support Flow",
+      "reliability_score": 72,
+      "validation": {
+        "valid": true,
+        "errors": []
+      },
+      "engine_decision": {
+        "allowed": false,
+        "blocked_by": [
+          "AmbiguityDetectionGuardrail"
+        ],
+        "warned_by": [
+          "ConfidenceThresholdGuardrail"
+        ],
+        "total_violations": 2,
+        "total_blocks": 1,
+        "total_warnings": 1,
+        "guardrail_results": [
+          {
+            "guardrail_name": "IntentValidationGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Intent 'billing_issue' validated (confidence=0.50).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ConfidenceThresholdGuardrail",
+            "triggered": true,
+            "violation_type": "LOW_CONFIDENCE",
+            "severity": "LOW",
+            "message": "MEDIUM confidence band (0.50). Routing allowed — monitor classification stability.",
+            "action": "WARN",
+            "blocked": false,
+            "metadata": {
+              "confidence": 0.5,
+              "band": "MEDIUM",
+              "threshold": 0.5
+            }
+          },
+          {
+            "guardrail_name": "AmbiguityDetectionGuardrail",
+            "triggered": true,
+            "violation_type": "MULTI_INTENT_DETECTED",
+            "severity": "HIGH",
+            "message": "Strong multi-intent detected: primary='billing_issue' (0.50), secondary='cancel_order' (0.43). Disambiguation required before routing.",
+            "action": "BLOCK",
+            "blocked": true,
+            "metadata": {
+              "ambiguity_ratio": 0.86,
+              "primary_intent": "billing_issue",
+              "competing_intents": [
+                {
+                  "intent": "cancel_order",
+                  "score": 0.43
+                }
+              ]
+            }
+          },
+          {
+            "guardrail_name": "RoutingProtectionGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Routing consistent: 'billing_issue' → 'Billing Support Flow'.",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          },
+          {
+            "guardrail_name": "ReliabilityScoreGuardrail",
+            "triggered": false,
+            "violation_type": null,
+            "severity": null,
+            "message": "Reliability score 72 meets production threshold (>= 70).",
+            "action": "ALLOW",
+            "blocked": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "policy_result": {
+        "final_action": "BLOCK",
+        "blocked": true,
+        "escalated": false,
+        "requires_review": false,
+        "triggered_policies": [
+          "LOW_CONFIDENCE_BLOCK",
+          "MULTI_INTENT_ESCALATION"
+        ],
+        "decisions": [
+          {
+            "policy_name": "LOW_CONFIDENCE_BLOCK",
+            "triggered": true,
+            "action": "BLOCK",
+            "message": "Policy 'LOW_CONFIDENCE_BLOCK' triggered by violations: ['LOW_CONFIDENCE']. Action: BLOCK.",
+            "metadata": {
+              "matched_violations": [
+                "LOW_CONFIDENCE"
+              ]
+            }
+          },
+          {
+            "policy_name": "MULTI_INTENT_ESCALATION",
+            "triggered": true,
+            "action": "ESCALATE",
+            "message": "Policy 'MULTI_INTENT_ESCALATION' triggered by violations: ['MULTI_INTENT_DETECTED']. Action: ESCALATE.",
+            "metadata": {
+              "matched_violations": [
+                "MULTI_INTENT_DETECTED"
+              ]
+            }
+          },
+          {
+            "policy_name": "ROUTING_MISMATCH_BLOCK",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'ROUTING_MISMATCH_BLOCK' — no matching violations.",
+            "metadata": {}
+          },
+          {
+            "policy_name": "RELIABILITY_THRESHOLD",
+            "triggered": false,
+            "action": "LOG",
+            "message": "Policy 'RELIABILITY_THRESHOLD' — no matching violations.",
+            "metadata": {}
+          }
+        ]
+      },
+      "final_allowed": false
+    }
+  ]
+}
